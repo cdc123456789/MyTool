@@ -13,11 +13,11 @@ import java.awt.*;
 import java.net.URI;
 import java.net.URISyntaxException;
 
-public class MixinGUI extends ModElementGUI<Mixin> {
+public class NewMixinGUI extends ModElementGUI<NewMixin> {
     private JCheckBox client;
     private VComboBox<String> target;
 
-    public MixinGUI(MCreator mcreator, ModElement modElement, boolean editingMode) {
+    public NewMixinGUI(MCreator mcreator, ModElement modElement, boolean editingMode) {
         super(mcreator, modElement, editingMode);
 
 		this.setModElementCreatedListener(a->{
@@ -52,16 +52,16 @@ public class MixinGUI extends ModElementGUI<Mixin> {
         this.addPage("Mixin Config",page);
     }
 
-	public void openInEditingMode(Mixin generatableElement) {
+	public void openInEditingMode(NewMixin generatableElement) {
         client.setSelected(generatableElement.isClient);
         if (generatableElement.mixinClass != null) {
             target.setSelectedItem(generatableElement.mixinClass);
         }
-    }
+	}
 
     @Override
-    public Mixin getElementFromGUI() {
-        var mixin = new Mixin(modElement);
+    public NewMixin getElementFromGUI() {
+        var mixin = new NewMixin(modElement);
         mixin.isClient = client.isSelected();
         mixin.mixinClass = target.getSelectedItem();
         return mixin;
